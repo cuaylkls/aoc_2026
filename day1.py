@@ -21,11 +21,15 @@ items = list(occurrence_tracker.items())
 items.sort(key = lambda kv: kv[1], reverse = True)
 
 # initialise result
-result = 1
+part1_result = 1
+part2_result = 1
 
 # multiply the values of the three numbers occurring most often
 for item in items[:3]:
-    result *= int(item[0])
+    part1_result *= int(item[0])
 
+for item in items[-3:]:
+    part2_result *= int(item[0])
 
-print(f"Part 1{result}")
+print(f"Part 1 - {part1_result}")
+print(f"Part 2 - {part2_result}")
