@@ -1,35 +1,18 @@
+from collections import Counter
+from math import prod
+
 IS_TEST = False
 
 # create a tracker to track occurrences of each number
-occurrence_tracker: dict[str, int] = {}
-
 with open(f"data/day1{'_test' if IS_TEST else ''}.txt","r") as f:
-    while True:
-        line = f.readline().strip()
+    counter = Counter(line.strip() for line in f)
 
-        if not line:
-            break
-
-        # add if it exists
-        occurrence_tracker.setdefault(line, 0)
-
-        # increment counter
-        occurrence_tracker[line] += 1
-
-# convert to a list and sort by occurrences
-items = list(occurrence_tracker.items())
-items.sort(key = lambda kv: kv[1], reverse = True)
+# get most common
+most_common = counter.most_common()
 
 # initialise result
-part1_result = 1
-part2_result = 1
-
-# multiply the values of the three numbers occurring most often
-for item in items[:3]:
-    part1_result *= int(item[0])
-
-for item in items[-3:]:
-    part2_result *= int(item[0])
+part1_result = prod(int(id_) for id_, _ in most_common[:3])
+part2_result = prod(int(id_) for id_, _ in most_common[-3:])
 
 print(f"Part 1 - {part1_result}")
 print(f"Part 2 - {part2_result}")
